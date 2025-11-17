@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: codequest_mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: codequest
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - codequest_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: codequest_backend
+    restart: unless-stopped
+    ports:
+      - "8002:8002"
+    environment:
+      - MONGO_URL=mongodb://mongodb:27017/codequest
+      - JWT_SECRET=code_quest_super_secret_key_12345
+      - EMERGENT_LLM_KEY=sk-emergent-28a3346D3Cc6bD233F
+    depends_on:
+      - mongodb
+    networks:
+      - codequest_network
+    volumes:
+      - ./backend:/app
+
+  # Frontend React App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: codequest_frontend
+    restart: unless-stopped
+    ports:
+      - "3031:3000"
+    environment:
+      - REACT_APP_BACKEND_URL=http://localhost:8002
+    depends_on:
+      - backend
+    networks:
+      - codequest_network
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    stdin_open: true
+    tty: true
+
+networks:
+  codequest_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

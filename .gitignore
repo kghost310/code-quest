@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+nohup.out
+
+# Build
+build/
+dist/
+
+# Environment variables (keep .env.example, ignore actual .env with secrets)
+backend/.env
+frontend/.env
+.env
+
+# Database
+*.db
+*.sqlite
+
+# Docker volumes
+mongodb_data/
+
+# Temp files
+/tmp/
+*.tmp
